@@ -1,0 +1,9 @@
+{
+  "Identifier" : "org.mscp.800-53r5_low_visionos_27.0_default.activation.passcode.settings",
+  "Payload" : {
+    "StandardConfigurations" : [
+      "org.mscp.800-53r5_low_visionos_27.0_default.config.passcode.settings"
+    ]
+  },
+  "Type" : "com.apple.activation.simple"
+}

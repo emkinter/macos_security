@@ -1,0 +1,8 @@
+{
+  "Identifier" : "org.mscp.800-53r5_low_visionos_27.0_default.config.siri.settings",
+  "Payload" : {
+    "AllowSiriAI" : false,
+    "Enabled" : false
+  },
+  "Type" : "com.apple.configuration.siri.settings"
+}

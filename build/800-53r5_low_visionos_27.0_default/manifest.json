@@ -1,0 +1,19 @@
+{
+  "baselineID" : "800-53r5_low_visionos_27.0_default",
+  "exclusions" : {
+
+  },
+  "framework" : "all_rules",
+  "mappingInputs" : [
+
+  ],
+  "packageVersion" : "0.6.0-dev",
+  "repositoryPath" : "macos_security",
+  "ruleCount" : 51,
+  "rulesSHA256" : "f421a09bf2f6c8d75ee26171c9857cbaf34567c303708520791c169090054718",
+  "schemaSHA256" : {
+    "mscp_baseline.json" : "a656649738d836b24196f1dd1a19698cb0b6801b362aa3712a8c5373839af541"
+  },
+  "sourceProject" : "macOS Security Compliance Project",
+  "targetVersion" : "27.0"
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>com.apple.ironwood.support</string>
+			<key>PayloadIdentifier</key>
+			<string>gov.nist.mscp.com-apple-ironwood-support</string>
+			<key>PayloadType</key>
+			<string>com.apple.ironwood.support</string>
+			<key>PayloadUUID</key>
+			<string>A3B9709F-7D76-488D-BD29-F5AEA0EBFC0E</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>allowSiri3489</key>
+			<false/>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string></string>
+	<key>PayloadDisplayName</key>
+	<string>[800-53r5_low_visionos_27.0_default] com.apple.ironwood.support</string>
+	<key>PayloadIdentifier</key>
+	<string>mscp.com.apple.ironwood.support.800-53r5_low_visionos_27.0_default</string>
+	<key>PayloadOrganization</key>
+	<string>macOS Security Compliance Project</string>
+	<key>PayloadRemovalDisallowed</key>
+	<true/>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>B0B3646D-7943-42FB-8163-A89220C98B88</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

@@ -1,0 +1,11 @@
+{
+  "Identifier" : "org.mscp.800-53r5_low_visionos_27.0_default.config.passcode.settings",
+  "Payload" : {
+    "MaximumFailedAttempts" : 8,
+    "MaximumGracePeriodInMinutes" : 1,
+    "MinimumLength" : 20,
+    "PasscodeReuseLimit" : 20,
+    "RequireComplexPasscode" : true
+  },
+  "Type" : "com.apple.configuration.passcode.settings"
+}
