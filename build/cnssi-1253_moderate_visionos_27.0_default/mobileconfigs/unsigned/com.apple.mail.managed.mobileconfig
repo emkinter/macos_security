@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>EmailAccountType</key>
+			<string>EmailTypeIMAP</string>
+			<key>PayloadDisplayName</key>
+			<string>com.apple.mail.managed</string>
+			<key>PayloadIdentifier</key>
+			<string>gov.nist.mscp.com-apple-mail-managed</string>
+			<key>PayloadType</key>
+			<string>com.apple.mail.managed</string>
+			<key>PayloadUUID</key>
+			<string>5AE53D74-0DB8-487D-9449-C0BD41F2AFD1</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PreventMove</key>
+			<true/>
+			<key>allowMailDrop</key>
+			<false/>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string></string>
+	<key>PayloadDisplayName</key>
+	<string>[cnssi-1253_moderate_visionos_27.0_default] com.apple.mail.managed</string>
+	<key>PayloadIdentifier</key>
+	<string>mscp.com.apple.mail.managed.cnssi-1253_moderate_visionos_27.0_default</string>
+	<key>PayloadOrganization</key>
+	<string>macOS Security Compliance Project</string>
+	<key>PayloadRemovalDisallowed</key>
+	<true/>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>5346E65C-3E29-4F4F-BDB0-B28B4CD08A97</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

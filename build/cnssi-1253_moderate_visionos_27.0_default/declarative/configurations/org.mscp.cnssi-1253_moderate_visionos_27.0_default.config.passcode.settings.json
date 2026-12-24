@@ -1,0 +1,12 @@
+{
+  "Identifier" : "org.mscp.cnssi-1253_moderate_visionos_27.0_default.config.passcode.settings",
+  "Payload" : {
+    "MaximumFailedAttempts" : 8,
+    "MaximumGracePeriodInMinutes" : 0,
+    "MinimumLength" : 6,
+    "PasscodeReuseLimit" : 5,
+    "RequireComplexPasscode" : true,
+    "RequirePasscode" : true
+  },
+  "Type" : "com.apple.configuration.passcode.settings"
+}

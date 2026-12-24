@@ -1,0 +1,20 @@
+{
+  "Identifier" : "org.mscp.cnssi-1253_moderate_visionos_27.0_default.config.intelligence.settings",
+  "Payload" : {
+    "AllowGenmoji" : false,
+    "AllowImagePlayground" : false,
+    "AllowImageWand" : false,
+    "AllowWritingTools" : false,
+    "Apps" : {
+      "Mail" : {
+        "AllowSmartReplies" : false,
+        "AllowSummary" : false
+      },
+      "Safari" : {
+        "AllowSummary" : false
+      }
+    },
+    "ForceOnDeviceOnlyDictation" : true
+  },
+  "Type" : "com.apple.configuration.intelligence.settings"
+}

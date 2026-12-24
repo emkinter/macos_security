@@ -1,0 +1,9 @@
+{
+  "Identifier" : "org.mscp.cnssi-1253_moderate_visionos_27.0_default.activation.passcode.settings",
+  "Payload" : {
+    "StandardConfigurations" : [
+      "org.mscp.cnssi-1253_moderate_visionos_27.0_default.config.passcode.settings"
+    ]
+  },
+  "Type" : "com.apple.activation.simple"
+}

@@ -1,0 +1,1031 @@
+{
+  "benchmark" : "cnssi-1253_moderate_visionos_27.0_default",
+  "creation_date" : "2026-12-24T23:19:21Z",
+  "log_location" : "/Library/Logs/cnssi-1253_moderate_visionos_27.0_default_baseline.log",
+  "parent_values" : "recommended",
+  "platform" : {
+    "cpe" : "o:apple:visionos:27.0",
+    "os" : "visionOS",
+    "version" : "27.0"
+  },
+  "plist_location" : "/Library/Preferences/org.cnssi-1253_moderate_visionos_27.0_default.audit.plist",
+  "release_info" : {
+    "build" : 50,
+    "date" : "2026-10-22",
+    "version" : "2.1"
+  },
+  "rules" : [
+    {
+      "discussion" : "iCloud backup _MUST_ be disabled if iCloud is not an authorized service.\n\nApple's iCloud service does not provide an organization with enough control over the storage and access of data, and, therefore, automated backup synchronization _MUST_ be controlled by an organization approved service.\n\nThis requirement helps ensure that organizational contact data is managed in accordance with established security, privacy, access-control, and data governance requirements.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowCloudBackup",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "icloud_backup_disabled",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|2.3;cci|CCI-001090;cmmc|AC.L1-B.1.III,AC.L2-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7,SC.L2-3.13.4;disa_stig|;sfr|FMT_MOF_EXT.1.2 #40;800-53r5|SC-4,AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97421-2",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure iCloud Backup is set to Disabled"
+    },
+    {
+      "discussion" : "The macOS built-in iCloud document synchronization service _MUST_ be disabled to prevent organizational data from being synchronized to personal or non-approved storage.\n\nApple's iCloud service does not provide an organization with enough control over the storage and access of data, and, therefore, automated document synchronization _MUST_ be controlled by an organization approved service.\n\nThis requirement helps ensure that organizational contact data is managed in accordance with established security, privacy, access-control, and data governance requirements.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowCloudDocumentSync",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "icloud_drive_disable",
+      "references" : "indigo|;bio|8.12,8.27;cis_benchmark|;cis_controls_v8|4.1,4.8,15.3;cci|CCI-000381,CCI-001774;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.B,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97422-0",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable iCloud Document Sync"
+    },
+    {
+      "discussion" : "The system's ability to automatically synchronize a user's passwords to their iCloud account _MUST_ be disabled, unless the organization has explicitly authorized the use of iCloud as a approved password management service.\n\nApple's iCloud service does not provide an organization with enough control over the storage and access of data and, therefore, password management and synchronization _MUST_ be controlled by an organization approved service.\n\nThis requirement helps ensure that organizational contact data is managed in accordance with established security, privacy, access-control, and data governance requirements.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowCloudKeychainSync",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "icloud_keychain_disable",
+      "references" : "indigo|;bio|8.12,8.27;cis_benchmark|;cis_controls_v8|4.1,4.8,15.3;cci|CCI-001774,CCI-000381;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.B,3.L.C,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97423-8",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable iCloud Keychain Sync"
+    },
+    {
+      "discussion" : "Managed Apps _MUST_ not store data in iCloud, unless the organization has explicitly authorized the use of iCloud as a approved data management service.\n\nApple's iCloud service does not provide an organization with enough control over the storage and access of data, and, therefore, automated synchronization _MUST_ be controlled by an organization approved service.\n\nThis requirement helps ensure that organizational contact data is managed in accordance with established security, privacy, access-control, and data governance requirements.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowManagedAppsCloudSync",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "icloud_managed_apps_store_data_disabled",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|2.3;cci|CCI-000097,CCI-000366,CCI-000370;cmmc|AC.L1-B.1.III,AC.L2-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_MOF_EXT.1.2 #40;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97424-6",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Managed Apps Storing Data in iCloud is Set to Disabled"
+    },
+    {
+      "discussion" : "The built-in Photos.app's connection to Apple's iCloud service _MUST_ be disabled, unless the organization has explicitly authorized the use of iCloud as a approved photo management service.\n\nApple's iCloud service does not provide an organization with enough control over the storage and access of data, and, therefore, automated photo synchronization _MUST_ be controlled by an organization approved service.\n\nThis requirement helps ensure that organizational photo data is managed in accordance with established security, privacy, access-control, and data governance requirements.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowCloudPhotoLibrary",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "icloud_photos_disable",
+      "references" : "indigo|;cis_controls_v8|4.1,4.8,15.3;cci|CCI-000381,CCI-001774;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.B,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97425-3",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable iCloud Photo Library"
+    },
+    {
+      "discussion" : "Enterprise networks may be required to audit all network traffic by policy, therefore, iCloud Private Relay _MUST_ be disabled.\n\nNetwork administrators can also prevent the use of this feature by blocking DNS resolution of mask.icloud.com and mask-h2.icloud.com.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowCloudPrivateRelay",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "icloud_private_relay_disable",
+      "references" : "cis_controls_v8|4.1,4.8,15.3;cci|CCI-000381;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|6.L.C,8.L.A;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97426-1",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cisv8,cnssi-1253_moderate,hicp_lp",
+      "title" : "Disable iCloud Private Relay"
+    },
+    {
+      "discussion" : "The system _MUST_ disable account modification.\n\nAccount modification includes adding additional or modifying internet accounts in Apple Mail, Calendar, Contacts, in the Internet Account System Setting Pane, or the Apple Account System Setting Pane.\n\nThis prevents the addition of unauthorized accounts.\n\n[IMPORTANT]\n====\nSome organizations may allow the use and configuration of the built-in Mail.app, Calendar.app, and Contacts.app for organizational communication. Information System Security Officers (ISSOs) may make the risk-based decision not to disable the Internet Accounts System Preference pane to avoid losing this functionality, but they are advised to first fully weigh the potential risks posed to their organization.\n====\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowAccountModification",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_account_modification_disable",
+      "references" : "indigo|;cis_controls_v8|4.1,4.8;cci|CCI-000381;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A,2.L.B,3.L.B,3.L.C;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1);cce|CCE-97427-9",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable AppleID and Internet Account Modifications"
+    },
+    {
+      "discussion" : "AirDrop _MUST_ be disabled to prevent file transfers to or from unauthorized devices.\nAirDrop allows users to share and receive files from other nearby Apple devices.",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowAirDrop",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_airdrop_disable",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|4.1,4.8,6.7;cci|CCI-000213,CCI-000381,CCI-001443;cmmc|AC.L1-3.1.1,AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000300-GPOS-00118,SRG-OS-000080-GPOS-00048,SRG-OS-000095-GPOS-00049;hicp|2.L.A,4.L.A;800-171r3|03.01.02,03.01.20,03.04.06;800-53r5|AC-3,AC-20,CM-7,CM-7(1);cce|CCE-97428-7",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable AirDrop"
+    },
+    {
+      "discussion" : "AirDrop _MUST_ be treated as an unmanaged destination.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "forceAirDropUnmanaged",
+            "value" : true
+          }
+        ]
+      },
+      "id" : "os_airdrop_unmanaged_destination_enable",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|3.3;cci|CCI-000366,CCI-002008;cmmc|SI.L1-B.1.XIII,AC.L1-B.1.I,AC.L2-3.1.1,AC.L1-B.1.III,AC.L2-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7,AC.L2-3.1.3,MP.L2-3.8.2,SI.L2-3.14.2;disa_stig|;sfr|FMT_SMF_EXT.1.1 #47;800-53r5|AC-3,AC-20,CM-7,CM-7(1),MP-2,SC-7(10);cce|CCE-97429-5",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Treat AirDrop as unmanaged destination is set to Enabled"
+    },
+    {
+      "discussion" : "Managed Apps _MUST_ not be allowed to read contacts from unmanaged contact destinations.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowUnmanagedToReadManagedContacts",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_allow_contacts_read_managed_sources_unmanaged_destinations_disable",
+      "references" : "indigo|;cci|CCI-000366,CCI-000051,CCI-000370;cmmc|SI.L1-B.1.XIII,AC.L1-B.1.I,AC.L2-3.1.1,AC.L2-3.1.3,MP.L2-3.8.2,SI.L2-3.14.2;disa_stig|;sfr|FMT_SMF_EXT.1.1 #42,FDP_ACF_EXT.1.2;800-53r5|AC-3,MP-2,SC-7(10),SC-39;cce|CCE-97430-3",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Managed Apps Cannot Read Unmanaged Contact Accounts"
+    },
+    {
+      "discussion" : "Managed Apps _MUST_ not be allowed to write contacts to unmanaged contact destinations.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowManagedToWriteUnmanagedContacts",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_allow_contacts_write_managed_sources_unmanaged_destinations_disable",
+      "references" : "indigo|;cis_controls_v8|3.3;cci|CCI-000366,CCI-000051,CCI-000370;cmmc|SI.L1-B.1.XIII,AC.L1-B.1.I,AC.L2-3.1.1,AC.L2-3.1.3,MP.L2-3.8.2,SI.L2-3.14.2;disa_stig|;sfr|FMT_SMF_EXT.1.1 #42,FDP_ACF_EXT.1.2;800-53r5|AC-3,MP-2,SC-7(10),SC-39;cce|CCE-97431-1",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Managed Apps Cannot Write to Unmanaged Contact Accounts"
+    },
+    {
+      "discussion" : "Documents from managed sources _MUST_ not be allowed in unmanaged destinations.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowOpenFromManagedToUnmanaged",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_allow_documents_managed_sources_unmanaged_destinations_disable",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|3.3;cci|CCI-002233,CCI-002530;cmmc|SI.L1-B.1.XIII,AC.L1-B.1.I,AC.L2-3.1.1,AC.L2-3.1.3,MP.L2-3.8.2,SI.L2-3.14.2;disa_stig|;sfr|FMT_SMF_EXT.1.1 #42,FDP_ACF_EXT.1.2;800-53r5|AC-3,MP-2,SC-7(10),SC-39;cce|CCE-97432-9",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Allow documents from managed sources in unmanaged destinations is set to Disabled"
+    },
+    {
+      "discussion" : "Documents from unmanaged sources _MUST_ not be allowed in managed destinations.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowOpenFromUnmanagedToManaged",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_allow_documents_unmanaged_sources_managed_destinations_disable",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|3.3;cmmc|SI.L1-B.1.XIII,AC.L1-B.1.I,AC.L2-3.1.1,AC.L2-3.1.3,MP.L2-3.8.2,SI.L2-3.14.2;disa_stig|;800-53r5|AC-3,MP-2,SC-7(10),SC-39;cce|CCE-97433-7",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Allow documents from unmanaged sources in managed destinations is set to Disabled"
+    },
+    {
+      "discussion" : "Forcing all applications to be installed from authorized application repositories can prevent unauthorized and malicious applications from being installed and executed on mobile devices.\n\nAllowing such installations and executions could cause a compromise of data accessible by these unauthorized/malicious applications.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowEnterpriseAppTrust",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_allow_enterprise_trust_disabled",
+      "references" : "indigo|;bio|8.27;cci|CCI-000366;cmmc|CM.L2-3.4.9;disa_stig|;sfr|FMT_SMF.1.1 #8;800-53r5|AC-19,SI-7(5),CM-11;cce|CCE-97434-5",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Disable Allow Trusting Enterprise Apps"
+    },
+    {
+      "discussion" : "Re-authentication _MUST_ be enabled at each Autofill operation.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "forceAuthenticationBeforeAutoFill",
+            "value" : true
+          }
+        ]
+      },
+      "id" : "os_authentication_password_autofill_enable",
+      "references" : "indigo|;bio|8.27;cis_benchmark|;cis_controls_v8|3.3;cmmc|AC.L1-B.1.I,AC.L2-3.1.1;800-53r5|AC-3,IA-11;cce|CCE-97435-2",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3",
+      "title" : "Ensure Require Touch ID / Face ID authentication before AutoFill is set to Enabled"
+    },
+    {
+      "discussion" : "The ability to enable or disable Bluetooth _MUST_ be disabled.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowBluetoothModification",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_bluetooth_modification_disable",
+      "references" : "cci|CCI-000366;cmmc|CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_SMF.1.1 #47;hicp|2.L.A,4.L.A,4.L.B;800-53r5|CM-7,CM-7(1),SC-7(10);cce|CCE-97436-0",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high,hicp_lp",
+      "title" : "Bluetooth Status Modification Disabled"
+    },
+    {
+      "discussion" : "The iOS device _MUST_ be configured to disable iMessage on the device to prevent receiving malicious content via iMessage.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowChat",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_chat_disable",
+      "references" : "indigo|;cmmc|AC.L1-B.1.III,AC.L2-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;800-53r5|AC-20,CM-7,CM-7(1);cce|CCE-97438-6",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Prevent the Usage of iMessage"
+    },
+    {
+      "discussion" : "The ability to modify the default web browser application _MUST_ be disabled to prevent unauthorized changes to the device's behavior.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowDefaultBrowserModification",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_default_browser_modification_disable",
+      "references" : "cmmc|AU.L2-3.3.3,CM.L2-3.4.1,CM.L2-3.4.2,CM.L2-3.4.6,CM.L2-3.4.7;800-53r5|CM-7,CM-7(1),CM-6;cce|CCE-97439-4",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Disable Modifying the Default Web Browser Application"
+    },
+    {
+      "discussion" : "The ability to submit diagnostic data to Apple _MUST_ be disabled.\n\nThe information system _MUST_ be configured to provide only essential capabilities. Disabling the submission of diagnostic and usage information will mitigate the risk of unwanted data being sent to Apple.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowDiagnosticSubmission",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_diagnostics_reports_disable",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|4.8;cci|CCI-001199;cmmc|AC.L1-B.1.III,AC.L2-3.1.20;disa_stig|;sfr|FMT_SMF_EXT.1.1 #47a;800-53r5|AC-20,SC-7(10),SI-11;cce|CCE-97440-2",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Disable Sending Diagnostic and Usage Data to Apple"
+    },
+    {
+      "discussion" : "Erase all contents and settings _MUST_ be disabled on institutionally owned devices.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowEraseContentAndSettings",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_erase_contents_and_settings_disable",
+      "references" : "cis_benchmark|;cis_controls_v8|4.1;cci|CCI-000366,CCI-000381;cmmc|AU.L2-3.3.3,CM.L2-3.4.1,CM.L2-3.4.2,CM.L2-3.4.6,CM.L2-3.4.7,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_SMF.1.1 #47;srg|SRG-OS-000480-GPOS-00227,SRG-OS-000095-GPOS-00049;hicp|2.L.A;800-171r3|03.04.06;800-53r5|CM-6,CM-7,CM-7(1);cce|CCE-97441-0",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high,hicp_lp,800-171",
+      "title" : "Ensure Allow Erase All Content and Settings is set to Disabled"
+    },
+    {
+      "discussion" : "Network drive access in Files app _MUST_ be disabled.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowFilesNetworkDriveAccess",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_files_network_drive_access_disable",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|1.2;cci|CCI-000366,CCI-000097,CCI-000370;cmmc|AC.L2-3.1.21;disa_stig|;sfr|FMT_SMF_EXT.1.1 #47;800-53r5|AC-20(2);cce|CCE-97442-8",
+      "tags" : "800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Allow Network Drive Access in Files App is Set to Disabled"
+    },
+    {
+      "discussion" : "Automatic date and time _MUST_ be enabled.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "forceAutomaticDateAndTime",
+            "value" : true
+          }
+        ]
+      },
+      "id" : "os_force_date_and_time_enable",
+      "references" : "indigo|;bio|8.17;cis_benchmark|;cis_controls_v8|8.4;cmmc|AU.L2-3.3.7;800-53r5|AU-12(1),SC-45(1);cce|CCE-97443-6",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Force Automatic Date and Time is Set to Enabled"
+    },
+    {
+      "discussion" : "Apple Intelligence features such as Genmoji that use off device AI _MUST_ be disabled.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "AllowGenmoji",
+          "ddm_value" : false,
+          "declarationtype" : "com.apple.configuration.intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowGenmoji",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_genmoji_disable",
+      "references" : "cci|CCI-000381,CCI-001774;cmmc|CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A;800-171r3|03.04.06;800-53r5|CM-7,CM-7(1);cce|CCE-97444-4",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cnssi-1253_low,cnssi-1253_high,800-171,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable Genmoji AI Creation"
+    },
+    {
+      "discussion" : "Handoff _MUST_ be disabled.\n\nHandoff allows you to continue working on a document or project when the user switches from one Apple device to another. Disabling Handoff prevents data transfers to unauthorized devices.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowActivityContinuation",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_handoff_disable",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|4.1,4.8;cci|CCI-000213,CCI-000381,CCI-001443;cmmc|AC.L1-3.1.1,AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000300-GPOS-00118,SRG-OS-000080-GPOS-00048,SRG-OS-000095-GPOS-00049;hicp|2.L.A,4.L.A,4.L.B;800-171r3|03.01.02,03.01.20,03.04.06;800-53r5|AC-3,AC-20,CM-7,CM-7(1);cce|CCE-97445-1",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable Handoff"
+    },
+    {
+      "discussion" : "Apple Intelligence features such as Image Playground _MUST_ be disabled due to the fact they use off device AI.",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "AllowImagePlayground",
+          "ddm_value" : false,
+          "declarationtype" : "com.apple.configuration.intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowImagePlayground",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_image_playground_disable",
+      "references" : "cci|CCI-000381,CCI-001774;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97446-9",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cnssi-1253_low,cnssi-1253_high,800-171,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable Apple Intelligence Image Playground"
+    },
+    {
+      "discussion" : "Apple Intelligence features such as Apple ImageWand _MUST_ be disabled.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "AllowImageWand",
+          "ddm_value" : false,
+          "declarationtype" : "com.apple.configuration.intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowImageWand",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_image_wand_disable",
+      "references" : "indigo|;cci|CCI-000366;cmmc|CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_MOF_EXT.1.2 #47;800-53r5|CM-7,CM-7(1);cce|CCE-97447-7",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Disable Apple Intelligence ImageWand"
+    },
+    {
+      "discussion" : "Configuration profiles _MUST_ be installed via an organization's MDM.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowUIConfigurationProfileInstallation",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_install_configuration_profile_disable",
+      "references" : "indigo|;bio|8.27;cis_benchmark|;cis_controls_v8|4.1;cmmc|AU.L2-3.3.3,CM.L2-3.4.1,CM.L2-3.4.2,CM.L2-3.4.5,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;800-171r3|03.04.05;800-53r5|CM-5,CM-6,CM-7,CM-7(1);cce|CCE-97448-5",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Allow Installing Configuration Profiles is Set to Disabled"
+    },
+    {
+      "discussion" : "VPN configurations _MUST_ be installed via an organization's MDM.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowVPNCreation",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_install_vpn_configuration_disable",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|12.7;cci|CCI-000366,CCI-000370,CCI-000066;cmmc|AC.L2-3.1.12,AC.L2-3.1.14;disa_stig|;sfr|FMT_SMF_EXT.1.1 #3;800-53r5|AC-17,AC-17(1),AC-17(3);cce|CCE-97449-3",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Allow Adding VPN Configurations is Set to Disabled"
+    },
+    {
+      "discussion" : "Mail Drop _MUST_ be disabled.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mail.managed",
+            "key" : "EmailAccountType",
+            "value" : "EmailTypeIMAP"
+          },
+          {
+            "domain" : "com.apple.mail.managed",
+            "key" : "allowMailDrop",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_mail_maildrop_disable",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|3.3;cci|CCI-000366,CCI-000370,CCI-002314;cmmc|AC.L1-B.1.I,AC.L2-3.1.1,AC.L1-B.1.III,AC.L2-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_SMF_EXT.1.1 #47;800-53r5|AC-3,AC-20,CM-7,CM-7(1),SC-7(10);cce|CCE-97451-9",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Allow Mail Drop is Set to Disabled"
+    },
+    {
+      "discussion" : "Mail from institutionally configured mail accounts _MUST_ not be allowed to move to personal mail accounts to prevent data leakage.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mail.managed",
+            "key" : "EmailAccountType",
+            "value" : "EmailTypeIMAP"
+          },
+          {
+            "domain" : "com.apple.mail.managed",
+            "key" : "PreventMove",
+            "value" : true
+          }
+        ]
+      },
+      "id" : "os_mail_move_messages_disable",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|3.3;cci|CCI-000366,CCI-000370,CCI-000764;cmmc|CM.L2-3.4.6,CM.L2-3.4.7,SC.L2-3.13.4;disa_stig|;sfr|FMT_SMF_EXT.1.1 #47;800-53r5|AC-21,CM-7,CM-7(1),SC-4,SC-7(10);cce|CCE-97452-7",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Allow User to Move Messages from This Account is Set to Disabled"
+    },
+    {
+      "discussion" : "Apple Intelligence features such as Mail Smart Replies that use off device AI _MUST_ be disabled.",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "Apps",
+          "ddm_value" : {
+            "Mail" : {
+              "AllowSmartReplies" : false
+            }
+          },
+          "declarationtype" : "com.apple.configuration.intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowMailSmartReplies",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_mail_smart_reply_disable",
+      "references" : "indigo|;cis_benchmark|;cci|CCI-000381,CCI-001774;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;srg|SRG-OS-000095-GPOS-00049;hicp|1.L.B,2.L.A,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97453-5",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable Apple Intelligence Mail Smart Replies"
+    },
+    {
+      "discussion" : "Apple Intelligence features such as Apple Mail Summary that use off device AI _MUST_ be disabled.",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "Apps",
+          "ddm_value" : {
+            "Mail" : {
+              "AllowSummary" : false
+            }
+          },
+          "declarationtype" : "com.apple.configuration.intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowMailSummary",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_mail_summary_disable",
+      "references" : "indigo|;cis_benchmark|;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;hicp|1.L.B,2.L.A,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97454-3",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high,hicp_lp,cisv8",
+      "title" : "Disable Apple Intelligence Mail Summary"
+    },
+    {
+      "discussion" : "The system _MUST_ be configured for on device dictation.\n\nBy enforcing on device dictation this will mitigate the risk of unwanted data being sent to Apple.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "ForceOnDeviceOnlyDictation",
+          "ddm_value" : true,
+          "declarationtype" : "com.apple.configuration.intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "forceOnDeviceOnlyDictation",
+            "value" : true
+          }
+        ]
+      },
+      "id" : "os_on_device_dictation_enforce",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|4.1,4.8;cci|CCI-000381;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,CM-7,CM-7(1),SC-7(10);cce|CCE-97456-8",
+      "tags" : "arm64,800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Enforce On Device Dictation"
+    },
+    {
+      "discussion" : "Password Autofill _MUST_ be disabled.\n\nThe operating system allows users to save passwords and use the Password Autofill feature in Safari and compatible apps. To protect against malicious users gaining access to the system, this feature _MUST_ be disabled to prevent users from being prompted to save passwords in applications.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowPasswordAutoFill",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_password_autofill_disable",
+      "references" : "cis_controls_v8|4.1,4.8;cmmc|CM.L2-3.4.6,CM.L2-3.4.7,IA.L2-3.5.8,IA.L2-3.5.9;disa_stig|;srg|SRG-OS-000095-GPOS-00049;800-171r3|03.04.06;cce|CCE-97457-6",
+      "tags" : "cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high,800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cmmc_lvl2,cmmc_lvl3",
+      "title" : "Disable Password Autofill"
+    },
+    {
+      "discussion" : "Password Sharing _MUST_ be disabled.\n\nThe default behavior of the operating system is to allow users to share a password over Airdrop between other macOS and iOS devices. This feature _MUST_ be disabled to prevent passwords from being shared.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowPasswordSharing",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_password_sharing_disable",
+      "references" : "indigo|;bio|8.12,8.27;cis_controls_v8|4.1,4.8;cmmc|IA.L2-3.5.8,IA.L2-3.5.9;disa_stig|;hicp|2.L.A,3.L.C,4.L.A,4.L.B;800-171r3|03.05.12;800-53r5|IA-5;cce|CCE-97458-4",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable Password Sharing"
+    },
+    {
+      "discussion" : "Ad tracking and targeted ads _MUST_ be disabled.\n\nThe information system _MUST_ be configured to provide only essential capabilities. Disabling ad tracking ensures that applications and advertisers are unable to track users' interests and deliver targeted advertisements.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowApplePersonalizedAdvertising",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_personalized_advertising_disable",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|4.8;cmmc|AC.L1-B.1.III,AC.L2-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;800-53r5|AC-20,CM-7,CM-7(1);cce|CCE-97459-2",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Disable Personalized Advertising"
+    },
+    {
+      "discussion" : "The device _MUST_ be configured to disable copy/paste of data from managed to unmanaged applications.\n\nIf 'true', copy and paste functionality respects the 'allowOpenFromManagedToUnmanaged' and 'allowOpenFromUnmanagedToManaged' restrictions.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "requireManagedPasteboard",
+            "value" : true
+          }
+        ]
+      },
+      "id" : "os_require_managed_pasteboard_enforce",
+      "references" : "indigo|;bio|8.12;cci|CCI-000366,CCI-000097,CCI-000370;disa_stig|;sfr|FMT_SMF_EXT.1.1 #47;800-53r5|AC-23,SC-7(10);cce|CCE-97460-0",
+      "tags" : "cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Copy/Paste of Data from Managed to Unmanaged Applications is Disabled"
+    },
+    {
+      "discussion" : "The AutoFill functionality in the Safari web browser allows the user to complete a form that contains sensitive information, such as PII, without previous knowledge of the information. By allowing the use of the AutoFill functionality, an adversary who learns a user's iPhone or iPad passcode, or who otherwise is able to unlock the device, may be able to further breach other systems by relying on the AutoFill feature to provide information unknown to the adversary. By disabling the AutoFill functionality, the risk of an adversary gaining additional information about the device's user or compromising other systems is significantly mitigated.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "safariAllowAutoFill",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_safari_password_autofill_disable",
+      "references" : "cis_controls_v8|4.1,4.8;cci|CCI-000366,CCI-000370,CCI-000381;cmmc|IA.L2-3.5.8,IA.L2-3.5.9,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_SMF_EXT.1.1 #47;800-53r5|IA-5(13),CM-7,CM-7(1),IA-11,IA-5;cce|CCE-97462-6",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Disable Automatic Completion of Safari Browser Passcodes"
+    },
+    {
+      "discussion" : "Apple Intelligence features such as Safari Reader Summary that use off device AI _MUST_ be disabled.",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "Apps",
+          "ddm_value" : {
+            "Safari" : {
+              "AllowSummary" : false
+            }
+          },
+          "declarationtype" : "com.apple.configuration.intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowSafariSummary",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_safari_reader_summary_disable",
+      "references" : "indigo|;cis_benchmark|;cci|CCI-000381,CCI-001774;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97464-2",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Disable Apple Intelligence Safari Reader Summary"
+    },
+    {
+      "discussion" : "Screenshots and screen recordings _MUST_ be disabled.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowScreenShot",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_screenshots_disable",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|3.3;cci|CCI-000366;cmmc|CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_MOF_EXT.1.2 #47;hicp|2.L.A,4.L.A,4.L.B;800-53r5|CM-7,CM-7(1),SC-7(10);cce|CCE-97465-9",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high,hicp_lp",
+      "title" : "Ensure Allow Screenshots and Screen Recording is Set to Disabled"
+    },
+    {
+      "discussion" : "Notification Center _MUST_ be disabled in the lock screen.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowLockScreenNotificationsView",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_show_notification_center_lock_screen_disable",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|4.3;cci|CCI-000060;cmmc|AC.L2-3.1.10;disa_stig|;sfr|FMT_SMF_EXT.1.1 #18;800-53r5|AC-11(1),CM-6,CM-7;cce|CCE-97450-1",
+      "tags" : "800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Show Notification Center in Lock Screen is Set to Disabled"
+    },
+    {
+      "discussion" : "Users _MUST_ not be allowed to install software from App Store.\n\n\nAllowing regular users to install software, without explicit privileges, presents\nthe risk of untested and potentially malicious software being installed on the system.\nExplicit privileges (escalated or administrative privileges) provide the regular\nuser with explicit capabilities and control that exceeds the rights of a regular\nuser.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowUIAppInstallation",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_user_ui_app_installation_prohibit",
+      "references" : "800-53r5|CM-11(2);cce|CCE-97468-3",
+      "tags" : "cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Prohibit User Installation of Software from App Store"
+    },
+    {
+      "discussion" : "Apple Intelligence features such as writing tools that use off device AI _MUST_ be disabled.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "AllowWritingTools",
+          "ddm_value" : false,
+          "declarationtype" : "com.apple.configuration.intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowWritingTools",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "os_writing_tools_disable",
+      "references" : "indigo|;cis_benchmark|;cci|CCI-000381,CCI-001774;cmmc|AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,AC-20(1),CM-7,CM-7(1),SC-7(10);cce|CCE-97469-1",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp,cisv8,cmmc_lvl3",
+      "title" : "Disable Apple Intelligence Writing Tools"
+    },
+    {
+      "discussion" : "The system _MUST_ be configured to limit the number of failed login attempts to a maximum of 8. When the maximum number of failed attempts is reached, the system _MUST_ prevent logins for a period of time after.\n\nThis rule protects against malicious users attempting to gain access to the system via brute-force hacking methods.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "MaximumFailedAttempts",
+          "ddm_value" : 8,
+          "declarationtype" : "com.apple.configuration.passcode.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mobiledevice.passwordpolicy",
+            "key" : "maxFailedAttempts",
+            "value" : 8
+          }
+        ]
+      },
+      "id" : "pwpolicy_account_lockout_enforce",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|6.2;cci|CCI-000044,CCI-002238;cmmc|AC.L2-3.1.8;disa_stig|;srg|SRG-OS-000329-GPOS-00128,SRG-OS-000021-GPOS-00005;800-171r3|03.01.08;800-53r5|AC-7;cce|CCE-97470-9",
+      "tags" : "800-171,800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cnssi-1253_moderate,cmmc_lvl1,cmmc_lvl3",
+      "title" : "Limit Consecutive Failed Login Attempts to 8"
+    },
+    {
+      "discussion" : "Passwords provide a form of access control that prevents unauthorized individuals from accessing computing resources and sensitive data. Passwords may also be a source of entropy for generation of key encryption or data encryption keys. If a password is not required to access data, this data is accessible to any adversary who obtains physical possession of the device. Requiring that a password be successfully entered before the mobile device data is unencrypted mitigates this risk.\n\nNote: MDF PP v2.0 requires a Password Authentication Factor and requires management of its length and complexity. It leaves open whether the existence of a password is subject to management. This requirement addresses the configuration to require a password, which is critical to the cybersecurity posture of the device.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "RequirePasscode",
+          "ddm_value" : true,
+          "declarationtype" : "com.apple.configuration.passcode.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mobiledevice.passwordpolicy",
+            "key" : "forcePIN",
+            "value" : true
+          }
+        ]
+      },
+      "id" : "pwpolicy_force_pin_enable",
+      "references" : "indigo|;bio|5.17,8.01,8.24;cci|CCI-001199;cmmc|MP.L2-3.8.6,SC.L2-3.13.16,MP.L2-3.8.6;disa_stig|;sfr|FIA_UAU_EXT.1.1;800-53r5|SC-28;cce|CCE-97471-7",
+      "tags" : "cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high,800-53r5_moderate,800-53r5_high",
+      "title" : "Ensure Force Pin is Set to Enabled"
+    },
+    {
+      "discussion" : "The device _MUST_ be configured to enforce a password history of at least 5 previous passwords when a password is created.\n\nThis rule ensures that users are not allowed to re-use a password that was used in any of the 5 previous password generations.\n\nLimiting password reuse protects against malicious users attempting to gain access to the system via brute-force hacking methods.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "PasscodeReuseLimit",
+          "ddm_value" : 5,
+          "declarationtype" : "com.apple.configuration.passcode.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mobiledevice.passwordpolicy",
+            "key" : "pinHistory",
+            "value" : 5
+          }
+        ]
+      },
+      "id" : "pwpolicy_history_enforce",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|5.2;cci|CCI-000200;cmmc|IA.L2-3.5.7,IA.L2-3.5.8,IA.L2-3.5.9;disa_stig|;srg|SRG-OS-000077-GPOS-00045,SRG-OS-000775-GPOS-00230;hicp|2.L.A,3.L.C;800-171r3|03.05.07;800-53r5|IA-5(1);cce|CCE-97472-5",
+      "tags" : "800-171,800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Prohibit Password Reuse for a Minimum of 5 Generations"
+    },
+    {
+      "discussion" : "The iOS grace period for device lock _MUST_ be configured to 0 minutes.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "MaximumGracePeriodInMinutes",
+          "ddm_value" : 0,
+          "declarationtype" : "com.apple.configuration.passcode.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mobiledevice.passwordpolicy",
+            "key" : "maxGracePeriod",
+            "value" : 0
+          }
+        ]
+      },
+      "id" : "pwpolicy_max_grace_period_enforce",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|4.3;cci|CCI-000057;cmmc|AC.L2-3.1.10;disa_stig|;sfr|FMT_SMF_EXT.1.1 #2a;800-53r5|AC-11,IA-11;cce|CCE-97473-3",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Maximum Grace Period for Device Lock is Set to Immediately"
+    },
+    {
+      "discussion" : "The iOS or visionOS _MUST_ be configured to auto-lock after 2 minutes.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mobiledevice.passwordpolicy",
+            "key" : "maxInactivity",
+            "value" : 2
+          }
+        ]
+      },
+      "id" : "pwpolicy_max_inactivity_enforce",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|4.3;cci|CCI-000057;cmmc|AC.L2-3.1.10;disa_stig|;sfr|FMT_SMF_EXT.1.1 #2b;800-53r5|AC-11,IA-11;cce|CCE-97474-1",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cmmc_lvl2,cmmc_lvl3,cnssi-1253_moderate,cnssi-1253_low,cnssi-1253_high",
+      "title" : "Ensure Maximum Auto-Lock is Set to 2 Minutes or Less"
+    },
+    {
+      "discussion" : "The operating system _MUST_ be configured to require a minimum of 6 characters be used when a password is created.\n\nThis rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.\n\nNOTE: To comply with Executive Order 14028, \"Improving the Nation's Cybersecurity\", OMB M-22-09, \"Moving the U.S. Government Toward Zero Trust Cybersecurity Principles\", and NIST SP-800-63b, \"Digital Identity Guidelines: Authentication and Lifecycle Management\" federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "MinimumLength",
+          "ddm_value" : 6,
+          "declarationtype" : "com.apple.configuration.passcode.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mobiledevice.passwordpolicy",
+            "key" : "minLength",
+            "value" : 6
+          }
+        ]
+      },
+      "id" : "pwpolicy_minimum_length_enforce",
+      "references" : "indigo|;bio|5.17.03,5.17;cis_benchmark|;cis_controls_v8|5.2;cci|CCI-000205,CCI-004066;cmmc|IA.L2-3.5.7,IA.L2-3.5.8,IA.L2-3.5.9;disa_stig|;srg|SRG-OS-000078-GPOS-00046;hicp|2.L.A,3.L.C;800-171r3|03.05.07;800-53r5|IA-5(1);cce|CCE-97475-8",
+      "tags" : "800-171,800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Require a Minimum Password Length of 6 Characters"
+    },
+    {
+      "discussion" : "The system _MUST_ be configured to prohibit the use of repeating, ascending, and descending character sequences when a password is created.\n\nThis rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.\n\nNOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.\n\nNOTE: pwpolicy_simple_sequence_disable prevents use of passwords which are regularly found in compromised password lists.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "RequireComplexPasscode",
+          "ddm_value" : true,
+          "declarationtype" : "com.apple.configuration.passcode.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.mobiledevice.passwordpolicy",
+            "key" : "allowSimple",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "pwpolicy_simple_sequence_disable",
+      "references" : "indigo|;bio|5.17;cis_benchmark|;cis_controls_v8|5.2;cmmc|IA.L2-3.5.7,IA.L2-3.5.8,IA.L2-3.5.9;disa_stig|;hicp|2.L.A,3.L.C;800-171r3|03.05.07;800-53r5|IA-5(1);cce|CCE-97476-6",
+      "tags" : "800-171,800-53r5_low,800-53r5_moderate,800-53r5_high,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cnssi-1253_moderate,hicp_lp,cmmc_lvl3",
+      "title" : "Prohibit Repeating, Ascending, and Descending Character Sequences"
+    },
+    {
+      "discussion" : "TouchID and OpticID enables the ability to unlock an Apple device with a user's fingerprint or iris.\n\nTouchID _MUST_ be disabled for \"Unlocking your Mac\" on all macOS devices that are capable of using Touch ID. OpticID _MUST_ be disabled for \"Unlocking your device\" on all devices that are capable of using OpticID.\n\nThe system _MUST_ remain locked until the user establishes access using an authorized identification and authentication method.\n\nNOTE: TouchID and OpticID is not an approved biometric authenticator for US Federal Government usage as it has not been verified to meet the strength requirements outlined in NIST SP 800-63.\n",
+      "fix" : {
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowFingerprintForUnlock",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "system_settings_biometric_disable",
+      "references" : "cci|CCI-000056;cmmc|AC.L2-3.1.10;disa_stig|;srg|SRG-OS-000028-GPOS-00009;hicp|3.L.A,3.L.B,2.L.B;800-171r3|03.05.12;800-53r5|IA-5;cce|CCE-97477-4",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cnssi-1253_moderate,hicp_lp",
+      "title" : "Disable TouchID/OpticID for Unlocking the Device"
+    },
+    {
+      "discussion" : "The external intelligence integration feature of Apple Intelligence allows information to be downloaded from the device and processed by an external application in the cloud.\n\nIntegration with external intelligence systems _MUST_ be disabled unless approved by the organization. Disabling external intelligence integration will mitigate the risk of data being sent to unapproved third party.\n\nThe information system _MUST_ be configured to provide only essential capabilities.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "Enabled",
+          "ddm_value" : false,
+          "declarationtype" : "com.apple.configuration.external-intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowExternalIntelligenceIntegrations",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "system_settings_external_intelligence_disable",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|4.1,4.8,15.3;cci|CCI-000381,CCI-000366;cmmc|AC.L1-B.1.III,AC.L1-3.1.20,AU.L2-3.3.3,CM.L2-3.4.1,CM.L2-3.4.2,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_MOF_EXT.1.2 #47;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A,4.L.A;800-171r3|03.01.20,03.04.06;800-53r5|AC-20,CM-7,CM-7(1);cce|CCE-97478-2",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cnssi-1253_moderate,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,hicp_lp",
+      "title" : "Disable External Intelligence Integrations"
+    },
+    {
+      "discussion" : "The ability to sign into an external intelligence systems _MUST_ be disabled unless approved by the organization. Disabling external intelligence integration will mitigate the risk of data being sent to unapproved third party.\n\nThe information system _MUST_ be configured to provide only essential capabilities.\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "AllowSignIn",
+          "ddm_value" : false,
+          "declarationtype" : "com.apple.configuration.external-intelligence.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowExternalIntelligenceIntegrationsSignIn",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "system_settings_external_intelligence_sign_in_disable",
+      "references" : "indigo|;bio|8.12;cis_benchmark|;cis_controls_v8|4.1,4.8,15.3;cci|CCI-000381,CCI-000366;cmmc|AC.L1-B.1.III,AC.L1-3.1.20,AU.L2-3.3.3,CM.L2-3.4.1,CM.L2-3.4.2,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_MOF_EXT.1.2 #47;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A,3.L.C,4.L.A;800-171r3|03.01.20,03.04.06;800-53r5|CM-6,AC-20,CM-7,CM-7(1);cce|CCE-97479-0",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cnssi-1253_moderate,cmmc_lvl1,cmmc_lvl2,cmmc_lvl3,hicp_lp",
+      "title" : "Disable External Intelligence Integration Sign In"
+    },
+    {
+      "discussion" : "Support for Siri and Siri AI is non-essential and _MUST_ be disabled to prevent organizational data from being synchronized to Apple servers.\n\nApple's Siri service does not provide an organization with enough control over the storage and access of data, and, therefore, automated synchronization _MUST_ be controlled by an organization approved service. Apple Intelligence features such as Siri AI that use off device AI _MUST_ be disabled.\n\nThe information system _MUST_ be configured to provide only essential capabilities.\n\n[NOTE]\n=====\nApple officially supports installation through DDM of this configuration, however installation using a mobileconfig profile with the domain of com.apple.ironwood.support with the key allowSiri3489 will also block the use of SiriAI.\n=====\n\n[NOTE]\n=====\nDisabling the use of SiriAI may also disable the use of other Apple Intelligence features that use SiriAI.\n=====\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "AllowSiriAI",
+          "ddm_value" : false,
+          "declarationtype" : "com.apple.configuration.siri.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.ironwood.support",
+            "key" : "allowSiri3489",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "system_settings_siri_ai_disable",
+      "references" : "cis_controls_v8|4.1,4.8;cci|CCI-000381,CCI-001774;cmmc|AC.L1-B.1.III,AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;sfr|FMT_MOF_EXT.1.2 #47;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A,4.L.A,4.L.B;800-171r3|03.01.20,03.04.06,03.04.08;800-53r5|AC-20,CM-7,CM-7(1),SC-7(10);cce|CCE-97480-8",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl3,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp",
+      "title" : "Disable Siri AI"
+    },
+    {
+      "discussion" : "Support for Siri is non-essential and _MUST_ be disabled to prevent organizational data from being synchronized to Apple servers.\n\nApple's Siri service does not provide an organization with enough control over the storage and access of data, and, therefore, automated synchronization _MUST_ be controlled by an organization approved service.\n\nThe information system _MUST_ be configured to provide only essential capabilities.\n\n[NOTE]\n=====\nDisabling the use of Siri also disables the use of Siri AI and other Apple Intelligence features that use Siri.\n=====\n",
+      "fix" : {
+        "ddm_info" : {
+          "ddm_key" : "Enabled",
+          "ddm_value" : false,
+          "declarationtype" : "com.apple.configuration.siri.settings"
+        },
+        "mobile_config_info" : [
+          {
+            "domain" : "com.apple.applicationaccess",
+            "key" : "allowAssistant",
+            "value" : false
+          }
+        ]
+      },
+      "id" : "system_settings_siri_disable",
+      "references" : "indigo|;cis_benchmark|;cis_controls_v8|4.1,4.8;cci|CCI-000381,CCI-001774;cmmc|AC.L1-B.1.III,AC.L1-3.1.20,CM.L2-3.4.6,CM.L2-3.4.7;disa_stig|;sfr|FMT_MOF_EXT.1.2 #47;srg|SRG-OS-000095-GPOS-00049;hicp|2.L.A;800-171r3|03.01.20,03.04.06,03.04.08;800-53r5|AC-20,CM-7,CM-7(1),SC-7(10);cce|CCE-97481-6",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,800-171,cisv8,cnssi-1253_low,cnssi-1253_high,cmmc_lvl3,cmmc_lvl2,cmmc_lvl1,cnssi-1253_moderate,hicp_lp",
+      "title" : "Disable Siri"
+    },
+    {
+      "discussion" : "A system _IS_ configured to provide protected storage for cryptographic keys either by hardware protected key store or an organizationally defined safeguard.\n\nMacs with Apple Silicon or T2 processors provide protected storage for cryptographic keys via the secure enclave.\n\nlink:https://support.apple.com/guide/security/secure-enclave-sec59b0b31ff/1/web/1[]\n\nNOTE: This will only return a proper result on a T2 or Apple Silicon Macs.\nNOTE: All iOS/iPadOS and visionOS devices meet this requirement.\n",
+      "fix" : {
+
+      },
+      "id" : "os_secure_enclave",
+      "references" : "bio|8.01,8.01.01;cmmc|SC.L2-3.13.10;srg|SRG-OS-000404-GPOS-00183,SRG-OS-000405-GPOS-00184;hicp|3.L.C;800-53r5|SC-28(3);cce|CCE-97482-4",
+      "tags" : "inherent,cnssi-1253_low,cnssi-1253_high,cmmc_lvl2,cnssi-1253_moderate,hicp_lp",
+      "title" : "Protected Storage for Cryptographic Keys"
+    },
+    {
+      "discussion" : "The information system requests and performs data origin authentication and data integrity verification on the name/address resolution responses the system receives from authoritative sources.\n\nNOTE: macOS supports encrypted DNS settings with the com.apple.dnsSettings.managed payload, however, the system must be integrated with a DNS server that supports encrypted DNS. link:https://developer.apple.com/documentation/devicemanagement/dnssettings[]\n\nNOTE: The technology does not support this requirement. This is an applicable-does not meet finding.",
+      "fix" : {
+
+      },
+      "id" : "os_secure_name_resolution",
+      "references" : "cis_controls_v8|4.9;hicp|6.L.C;800-53r5|SC-21;cce|CCE-97483-2",
+      "tags" : "800-53r5_low,800-53r5_moderate,800-53r5_high,permanent,cisv8,cnssi-1253_low,cnssi-1253_high,cnssi-1253_moderate,hicp_lp",
+      "title" : "Secure Name Address Resolution Service"
+    }
+  ]
+}
